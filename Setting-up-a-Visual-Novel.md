@@ -20,9 +20,12 @@ These instructions detail how to take an ONScripter game from your PC to be able
    An example is shown below after installing _Secret Game_ (which is not all ages)
    ![Secret Game file structure](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/setup-explorer-files.PNG)
    
-1. Open a new folder in your phone SD card (name it anything) and place these files in there. Any folder is fine because you can choose which directory for the app to choose from
+1. Open a new folder in your phone SD card (**name it anything**) and place these files in there. Any folder is fine because you can choose which directory in the app settings.
    
    _Note that if you place the games in a folder called "ons", it will automatically look in there first._
 
    Again the example with Secret Game shown below is how you can structure your games
-   
+   ![Phone folder structure](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/setup-folder-structure.PNG)
+
+### Start the game
+1. Now go to the application on the phone and select the game to start to play!
