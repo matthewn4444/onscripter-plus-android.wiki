@@ -29,4 +29,5 @@ These instructions detail how to take an ONScripter game from your PC to be able
 
 ### Start the game
 1. Now go to the application on the phone and select the game to start to play!
- ![ONScripter Plus app](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/setup-play-game-smaller.png)
+
+![ONScripter Plus app](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/setup-play-game-smaller.png)
