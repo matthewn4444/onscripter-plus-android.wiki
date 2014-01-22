@@ -5,7 +5,7 @@ These instructions detail how to take an ONScripter game from your PC to be able
 
     * You can get a free English (translated) game called Narcissu. You can get it here: http://narcissu.insani.org/down.html
     * Download the Windows/Mac Os/Linux version of the game
-    * Install the game
+    * Install the game on your operating system
 
 ### Copy the files to SD card / phone
 1. Go to the files of the game and look for the following files (bold is manditory):
