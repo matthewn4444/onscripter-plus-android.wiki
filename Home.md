@@ -1,1 +1,0 @@
-Welcome to the onscripter-plus-android wiki!
