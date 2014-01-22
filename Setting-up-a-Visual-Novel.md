@@ -1,5 +1,7 @@
 These instructions detail how to take an ONScripter game from your PC to be able to play it on your Android device.
 
+**Only ONScripter compatible games will work with this app!**
+
 ### Get the game
 1. Buy/download the game you want to play. 
 
