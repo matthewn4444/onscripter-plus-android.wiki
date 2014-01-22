@@ -1,6 +1,5 @@
 These instructions detail how to take an ONScripter game from your PC to be able to play it on your Android device.
 
-## Get the Game
 1. Buy/download the game you want to play. 
 
     * You can get a free English (translated) game called Narcissu. You can get it here: http://narcissu.insani.org/down.html
