@@ -65,7 +65,7 @@ From here you can build the application via Eclipse and run it on your device. I
 ***
 
 ### Updating the ONScripter version
-Since this fork does change the ONScripter's engine, it might be hard to update the source code. The current build uses "onscripter-20131223" from http://onscripter.sourceforge.jp/onscripter.html
+Since this fork does change the ONScripter's engine, it might be hard to update the source code. The current build uses "onscripter-20131223"
 
 1. Download new version of ONScripter (do not use ONScripter-EN) from http://onscripter.sourceforge.jp/onscripter.html
 
