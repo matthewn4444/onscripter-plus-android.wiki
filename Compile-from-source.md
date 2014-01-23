@@ -66,3 +66,13 @@ From here you can build the application via Eclipse and run it on your device. I
 
 ### Updating the ONScripter version
 Since this fork does change the ONScripter's engine, it might be hard to update the source code. The current build uses "onscripter-20131223" from http://onscripter.sourceforge.jp/onscripter.html
+
+1. Download new version of ONScripter (do not use ONScripter-EN) from http://onscripter.sourceforge.jp/onscripter.html
+
+2. Delete the folder "onscripter-plus/jni/application/onscripter-20130202" and place the new version there instead
+
+3. Apply the [patch](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/patches/onscripter-20131223.diff) (hopefully it will work without too many conflicts). 
+
+   `git apply --ignore-space-change --ignore-whitespace onscripter-20131223.patch`
+
+   Then build a fix merging issues.
