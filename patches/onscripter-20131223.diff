@@ -1,0 +1,840 @@
+diff --git a/jni/application/onscripter-20131223/FontInfo.cpp b/jni/application/onscripter-20131223/FontInfo.cpp
+index 5ffb3c7..fc73af7 100644
+--- a/jni/application/onscripter-20131223/FontInfo.cpp
++++ b/jni/application/onscripter-20131223/FontInfo.cpp
+@@ -76,6 +76,9 @@ void FontInfo::reset()
+     is_shadow = true;
+     is_transparent = true;
+     is_newline_accepted = false;
++#ifdef ANDROID
++    size_invalidated = false;
++#endif
+ }
+ 
+ void *FontInfo::openFont( char *font_file, int ratio1, int ratio2 )
+@@ -149,7 +152,11 @@ int FontInfo::getRemainingLine()
+ 
+ int FontInfo::x(bool use_ruby_offset)
+ {
++#ifdef ENABLE_ENGLISH
++    int x = advance_position + top_xy[0] + line_offset_xy[0];
++#else
+     int x = xy[0]*pitch_xy[0]/2 + top_xy[0] + line_offset_xy[0];
++#endif
+     if (use_ruby_offset && rubyon_flag && tateyoko_mode == TATE_MODE) 
+         x += font_size_xy[0] - pitch_xy[0];
+     return x;
+@@ -169,6 +176,16 @@ void FontInfo::setXY( int x, int y )
+     if ( y != -1 ) xy[1] = y*2;
+ }
+ 
++#ifdef ENABLE_ENGLISH
++void FontInfo::addProportionalCharacterAdvance(int advance) {
++    advance_position += advance;
++}
++
++void FontInfo::addMonospacedCharacterAdvance() {
++    advance_position += pitch_xy[0];
++}
++#endif
++
+ void FontInfo::clear()
+ {
+     if (tateyoko_mode == YOKO_MODE)
+@@ -176,6 +193,9 @@ void FontInfo::clear()
+     else
+         setXY(num_xy[0]-1, 0);
+     line_offset_xy[0] = line_offset_xy[1] = 0;
++#ifdef ENABLE_ENGLISH
++    advance_position = 0;
++#endif
+ }
+ 
+ void FontInfo::newLine()
+@@ -189,6 +209,9 @@ void FontInfo::newLine()
+         xy[1] = 0;
+     }
+     line_offset_xy[0] = line_offset_xy[1] = 0;
++#ifdef ENABLE_ENGLISH
++    advance_position = 0;
++#endif
+ }
+ 
+ void FontInfo::setLineArea(int num)
+@@ -197,9 +220,21 @@ void FontInfo::setLineArea(int num)
+     num_xy[1-tateyoko_mode] = 1;
+ }
+ 
++#ifdef ENABLE_ENGLISH
++bool FontInfo::willBeEndOfLine(int lookAheadAdvance, int margin) {
++    if (advance_position + lookAheadAdvance + margin * pitch_xy[0] >= display_width) return true;
++
++    return false;
++}
++#endif
++
+ bool FontInfo::isEndOfLine(int margin)
+ {
++#ifdef ENABLE_ENGLISH
++    if (advance_position + margin * pitch_xy[0] >= display_width) return true;
++#else
+     if (xy[tateyoko_mode] + margin >= num_xy[tateyoko_mode]*2) return true;
++#endif
+ 
+     return false;
+ }
+diff --git a/jni/application/onscripter-20131223/FontInfo.h b/jni/application/onscripter-20131223/FontInfo.h
+index 756cdbf..832c89d 100644
+--- a/jni/application/onscripter-20131223/FontInfo.h
++++ b/jni/application/onscripter-20131223/FontInfo.h
+@@ -43,11 +43,20 @@ public:
+     int old_xy[2];
+     int pitch_xy[2]; // Width and height of a character
+     int wait_time;
++    int display_width;
++#ifdef ENABLE_ENGLISH
++    int advance_position;
++#endif
+     bool is_bold;
+     bool is_shadow;
+     bool is_transparent;
+     bool is_newline_accepted;
+     uchar3  window_color;
++#ifdef ANDROID
++    int og_font_size_xy[2];
++    int og_num_xy[2];
++    bool size_invalidated;
++#endif
+ 
+     int line_offset_xy[2]; // ruby offset for each line
+     bool rubyon_flag;
+@@ -63,11 +72,18 @@ public:
+     int x(bool use_ruby_offset=true);
+     int y(bool use_ruby_offset=true);
+     void setXY( int x=-1, int y=-1 );
++#ifdef ENABLE_ENGLISH
++    void addProportionalCharacterAdvance(int advance);
++    void addMonospacedCharacterAdvance();
++#endif
+     void clear();
+     void newLine();
+     void setLineArea(int num);
+ 
+     bool isEndOfLine(int margin=0);
++#ifdef ENABLE_ENGLISH
++    bool willBeEndOfLine(int lookAheadAdvance, int margin=0);
++#endif
+     bool isLineEmpty();
+     void advanceCharInHankaku(int offest);
+     void addLineOffset(int margin);
+diff --git a/jni/application/onscripter-20131223/ONScripter.cpp b/jni/application/onscripter-20131223/ONScripter.cpp
+index 63f32c5..62c08c0 100644
+--- a/jni/application/onscripter-20131223/ONScripter.cpp
++++ b/jni/application/onscripter-20131223/ONScripter.cpp
+@@ -37,6 +37,15 @@ extern "C" void waveCallback( int channel );
+ #define DEFAULT_ENV_FONT "‚l‚r ƒSƒVƒbƒN"
+ #define DEFAULT_AUTOMODE_TIME 1000
+ 
++#ifdef ANDROID
++double      ONScripter::Sentence_font_scale = DEFAULT_SENTENCE_SCALE;
++JavaVM *    ONScripter::JNI_VM = NULL;
++jobject     ONScripter::JavaONScripter = NULL;
++jmethodID   ONScripter::JavaPlayVideo = NULL;
++jmethodID   ONScripter::JavaReceiveMessage = NULL;
++jclass      ONScripter::JavaONScripterClass = NULL;
++#endif
++
+ static void SDL_Quit_Wrapper()
+ {
+     SDL_Quit();
+@@ -500,7 +509,7 @@ int ONScripter::init()
+ 
+ void ONScripter::reset()
+ {
+-    automode_flag = false;
++    setInternalAutoMode(false);
+     automode_time = DEFAULT_AUTOMODE_TIME;
+     autoclick_time = 0;
+     btntime2_flag = false;
+@@ -620,8 +629,12 @@ void ONScripter::resetSub()
+ void ONScripter::resetSentenceFont()
+ {
+     sentence_font.reset();
++#if ANDROID
++    setSentenceFontParamters(DEFAULT_FONT_SIZE, DEFAULT_FONT_SIZE, sentence_font.num_xy[0], sentence_font.num_xy[1]);
++#else
+     sentence_font.font_size_xy[0] = DEFAULT_FONT_SIZE;
+     sentence_font.font_size_xy[1] = DEFAULT_FONT_SIZE;
++#endif
+     sentence_font.top_xy[0] = 21;
+     sentence_font.top_xy[1] = 16;// + sentence_font.font_size;
+     sentence_font.num_xy[0] = 23;
+@@ -824,7 +837,7 @@ void ONScripter::executeLabel()
+             continue;
+         }
+ 
+-        if ( kidokuskip_flag && skip_mode & SKIP_NORMAL && kidokumode_flag && !script_h.isKidoku() ) skip_mode &= ~SKIP_NORMAL;
++        if ( kidokuskip_flag && skip_mode & SKIP_NORMAL && kidokumode_flag && !script_h.isKidoku() ) setInternalSkipMode(false);
+ 
+         int ret = parseLine();
+         if ( ret & (RET_SKIP_LINE | RET_EOL) ){
+@@ -994,6 +1007,10 @@ void ONScripter::clearCurrentPage()
+ 
+     text_info.fill( 0, 0, 0, 0 );
+     cached_page = current_page;
++
++#ifdef ANDROID
++    reassureSentenceFontSize();
++#endif
+ }
+ 
+ void ONScripter::shadowTextDisplay( SDL_Surface *surface, SDL_Rect &clip )
+@@ -1042,7 +1059,6 @@ void ONScripter::newPage()
+             start_page = start_page->next;
+         clearCurrentPage();
+     }
+-
+     page_enter_status = 0;
+ 
+     flush( refreshMode(), &sentence_font_info.pos );
+@@ -1286,3 +1302,39 @@ int ONScripter::getNumberFromBuffer( const char **buf )
+ 
+     return ret;
+ }
++
++void ONScripter::setInternalSkipMode(bool enabled) {
++    if (enabled) {
++        skip_mode |= SKIP_NORMAL;
++    } else {
++        skip_mode &= ~SKIP_NORMAL;
++    }
++#ifdef ANDROID
++    JNIEnv * jniEnv = NULL;
++    JNI_VM->AttachCurrentThread(&jniEnv, NULL);
++
++    if (!jniEnv){
++        __android_log_print(ANDROID_LOG_ERROR, "ONS", "ONScripter::setInternalSkipMode: Java VM AttachCurrentThread() failed");
++        return;
++    }
++
++    jboolean jb = enabled ? JNI_TRUE : JNI_FALSE;
++    jniEnv->CallStaticVoidMethod(JavaONScripterClass, JavaReceiveMessage, ANDROID_MSG_SKIP_MODE, jb);
++#endif
++}
++
++void ONScripter::setInternalAutoMode(bool enabled) {
++    automode_flag = enabled;
++#ifdef ANDROID
++    JNIEnv * jniEnv = NULL;
++    JNI_VM->AttachCurrentThread(&jniEnv, NULL);
++
++    if (!jniEnv){
++        __android_log_print(ANDROID_LOG_ERROR, "ONS", "ONScripter::setInternalAutoMode: Java VM AttachCurrentThread() failed");
++        return;
++    }
++
++    jboolean jb = enabled ? JNI_TRUE : JNI_FALSE;
++    jniEnv->CallStaticVoidMethod(JavaONScripterClass, JavaReceiveMessage, ANDROID_MSG_AUTO_MODE, jb);
++#endif
++}
+diff --git a/jni/application/onscripter-20131223/ONScripter.h b/jni/application/onscripter-20131223/ONScripter.h
+index 51d93fd..7ee2d82 100644
+--- a/jni/application/onscripter-20131223/ONScripter.h
++++ b/jni/application/onscripter-20131223/ONScripter.h
+@@ -32,6 +32,11 @@
+ #include <SDL_ttf.h>
+ #include <SDL_mixer.h>
+ 
++#ifdef ANDROID
++#include <android/log.h>
++#include <jni.h>
++#endif
++
+ #define DEFAULT_VIDEO_SURFACE_FLAG (SDL_SWSURFACE)
+ 
+ #define DEFAULT_BLIT_FLAG (0)
+@@ -61,6 +66,37 @@ public:
+     ONScripter();
+     ~ONScripter();
+ 
++#ifdef ANDROID
++
++private:
++static const int ANDROID_MSG_AUTO_MODE = 1;
++static const int ANDROID_MSG_SKIP_MODE = 2;
++
++public:
++    // Static Java Environment
++    static JavaVM *JNI_VM;
++    static jobject JavaONScripter;
++    static jmethodID JavaPlayVideo;
++    static jmethodID JavaReceiveMessage;
++    static jclass JavaONScripterClass;
++
++    static void setJavaEnv(JNIEnv * jniEnv, jobject thiz) {
++        JavaONScripter = jniEnv->NewGlobalRef(thiz);
++        JavaONScripterClass = jniEnv->GetObjectClass(JavaONScripter);
++        JavaPlayVideo = jniEnv->GetMethodID(JavaONScripterClass, "playVideo", "([C)V");
++        JavaReceiveMessage = jniEnv->GetStaticMethodID(JavaONScripterClass,"receiveMessageFromNDK", "(IZ)V");
++    }
++
++    static double Sentence_font_scale;
++    void invalidateSentenceFontSize() {
++        sentence_font.size_invalidated = true;
++    }
++
++    int getSentenceFontSize() {
++        return sentence_font.og_font_size_xy[1];
++    }
++#endif
++
+     // ----------------------------------------
+     // start-up options
+     void enableCDAudio();
+@@ -274,7 +310,7 @@ public:
+     int allsp2hideCommand();
+     int allsphideCommand();
+     int amspCommand();
+-    
++
+ private:
+     // ----------------------------------------
+     // global variables and methods
+@@ -396,6 +432,44 @@ private:
+     void disableGetButtonFlag();
+     int  getNumberFromBuffer( const char **buf );
+ 
++#ifdef ANDROID
++    void setSentenceFontParamters(int sizeX, int sizeY, int numX, int numY) {
++        sentence_font.og_font_size_xy[0] = sizeX;
++        sentence_font.og_font_size_xy[1] = sizeY;
++        sentence_font.og_num_xy[0] = numX;
++        sentence_font.og_num_xy[1] = numY;
++        updateSentenceFontSizes();
++    }
++
++    void updateSentenceFontSizes() {
++        sentence_font.font_size_xy[0] = floor(sentence_font.og_font_size_xy[0] * Sentence_font_scale);
++        sentence_font.font_size_xy[1] = floor(sentence_font.og_font_size_xy[1] * Sentence_font_scale);
++        sentence_font.pitch_xy[0] = sentence_font.font_size_xy[0];
++        sentence_font.pitch_xy[1] = sentence_font.font_size_xy[1];
++        sentence_font.display_width = sentence_font.og_num_xy[0] * sentence_font.og_font_size_xy[0];
++        sentence_font.num_xy[0] = floor(sentence_font.display_width / sentence_font.font_size_xy[0]);
++        sentence_font.num_xy[1] = ceil(1.0 * sentence_font.og_num_xy[0] * sentence_font.og_num_xy[1] / sentence_font.num_xy[0]);
++    }
++
++    void reassureSentenceFontSize() {
++        // If sentence font size is invalidated, then update the scaling here
++        if (sentence_font.size_invalidated) {
++            sentence_font.size_invalidated = true;
++            updateSentenceFontSizes();
++
++            if ( sentence_font.openFont( font_file, screen_ratio1, screen_ratio2 ) == NULL ){
++                fprintf( stderr, "can't open font file: %s\n", font_file );
++                quit();
++                exit(-1);
++            }
++        }
++    }
++
++    void playVideoAndroid(const char *filename);
++#endif
++    void setInternalAutoMode(bool enabled);
++    void setInternalSkipMode(bool enabled);
++
+     // ----------------------------------------
+     // variables and methods relevant to animation
+     enum { ALPHA_BLEND_CONST          = 1,
+diff --git a/jni/application/onscripter-20131223/ONScripter_command.cpp b/jni/application/onscripter-20131223/ONScripter_command.cpp
+index 787753a..838a39b 100644
+--- a/jni/application/onscripter-20131223/ONScripter_command.cpp
++++ b/jni/application/onscripter-20131223/ONScripter_command.cpp
+@@ -602,7 +602,7 @@ int ONScripter::spbtnCommand()
+ 
+ int ONScripter::skipoffCommand() 
+ { 
+-    skip_mode &= ~SKIP_NORMAL;
++    setInternalSkipMode(false);
+  
+     return RET_CONTINUE; 
+ } 
+@@ -628,8 +628,12 @@ void ONScripter::setwindowCore()
+     sentence_font.top_xy[1] = script_h.readInt();
+     sentence_font.num_xy[0] = script_h.readInt();
+     sentence_font.num_xy[1] = script_h.readInt();
++#if ANDROID
++    setSentenceFontParamters(script_h.readInt(), script_h.readInt(), sentence_font.num_xy[0], sentence_font.num_xy[1]);
++#else
+     sentence_font.font_size_xy[0] = script_h.readInt();
+     sentence_font.font_size_xy[1] = script_h.readInt();
++#endif
+     sentence_font.pitch_xy[0] = script_h.readInt() + sentence_font.font_size_xy[0];
+     sentence_font.pitch_xy[1] = script_h.readInt() + sentence_font.font_size_xy[1];
+     sentence_font.wait_time = script_h.readInt();
+@@ -854,7 +858,7 @@ int ONScripter::selectCommand()
+         setCurrentLabel( "customsel" );
+         return RET_CONTINUE;
+     }
+-    automode_flag = false;
++    setInternalAutoMode(false);
+     sentence_font.xy[0] = xy[0];
+     sentence_font.xy[1] = xy[1];
+ 
+@@ -864,7 +868,7 @@ int ONScripter::selectCommand()
+ 
+     event_mode = WAIT_TEXT_MODE | WAIT_BUTTON_MODE | WAIT_TIMER_MODE;
+     do{
+-        skip_mode &= ~SKIP_NORMAL;
++        setInternalSkipMode(false);
+         if (waitEvent(-1)) return RET_CONTINUE;
+     }
+     while(current_button_state.button <= 0 || skip_mode & SKIP_NORMAL);
+@@ -1543,8 +1547,8 @@ int ONScripter::menu_fullCommand()
+ 
+ int ONScripter::menu_automodeCommand()
+ {
+-    automode_flag = true;
+-    skip_mode &= ~SKIP_NORMAL;
++    setInternalAutoMode(true);
++    setInternalSkipMode(false);
+     printf("menu_automode: change to automode\n");
+     
+     return RET_CONTINUE;
+@@ -1782,8 +1786,8 @@ int ONScripter::loadgameCommand()
+ 
+         saveon_flag = true;
+         internal_saveon_flag = true;
+-        skip_mode &= ~SKIP_NORMAL;
+-        automode_flag = false;
++        setInternalSkipMode(false);
++        setInternalAutoMode(false);
+         deleteButtonLink();
+         deleteSelectLink();
+         text_on_flag = false;
+@@ -2984,7 +2988,7 @@ int ONScripter::clickCommand()
+     bool lrclick_flag = false;
+     if ( script_h.isName( "lrclick" ) ) lrclick_flag = true;
+ 
+-    skip_mode &= ~SKIP_NORMAL;
++    setInternalSkipMode(false);
+ 
+     event_mode = WAIT_TIMER_MODE | WAIT_INPUT_MODE;
+     if (lrclick_flag) event_mode |= WAIT_RCLICK_MODE;
+@@ -3190,7 +3194,7 @@ int ONScripter::btnwaitCommand()
+     }
+     else{
+         shortcut_mouse_line = 0;
+-        skip_mode &= ~SKIP_NORMAL;
++        setInternalSkipMode(false);
+ 
+         flush( refreshMode() );
+ 
+diff --git a/jni/application/onscripter-20131223/ONScripter_event.cpp b/jni/application/onscripter-20131223/ONScripter_event.cpp
+index 166a797..7f3d621 100644
+--- a/jni/application/onscripter-20131223/ONScripter_event.cpp
++++ b/jni/application/onscripter-20131223/ONScripter_event.cpp
+@@ -437,7 +437,7 @@ bool ONScripter::mousePressEvent( SDL_MouseButtonEvent *event )
+     if ( variable_edit_mode ) return false;
+     
+     if ( automode_flag ){
+-        automode_flag = false;
++        setInternalAutoMode(false);
+         return false;
+     }
+ 
+@@ -449,7 +449,7 @@ bool ONScripter::mousePressEvent( SDL_MouseButtonEvent *event )
+     current_button_state.x = event->x * screen_width / screen_device_width;
+     current_button_state.y = event->y * screen_width / screen_device_width;
+     current_button_state.down_flag = false;
+-    skip_mode &= ~SKIP_NORMAL;
++    setInternalSkipMode(false);
+ 
+     if ( event->button == SDL_BUTTON_RIGHT &&
+          event->type == SDL_MOUSEBUTTONUP &&
+@@ -740,7 +740,7 @@ bool ONScripter::keyPressEvent( SDL_KeyboardEvent *event )
+     current_button_state.button = 0;
+     current_button_state.down_flag = false;
+     if ( automode_flag ){
+-        automode_flag = false;
++        setInternalAutoMode(false);
+         return false;
+     }
+     
+@@ -760,7 +760,7 @@ bool ONScripter::keyPressEvent( SDL_KeyboardEvent *event )
+     }
+     
+     if (event->type == SDL_KEYUP)
+-        skip_mode &= ~SKIP_NORMAL;
++        setInternalSkipMode(false);
+     
+     if ( shift_pressed_status && event->keysym.sym == SDLK_q && current_mode == NORMAL_MODE ){
+         endCommand();
+@@ -942,7 +942,7 @@ bool ONScripter::keyPressEvent( SDL_KeyboardEvent *event )
+     
+     if ( event_mode & WAIT_INPUT_MODE ){
+         if (event->keysym.sym == SDLK_s && !automode_flag ){
+-            skip_mode |= SKIP_NORMAL;
++            setInternalSkipMode(true);
+             printf("toggle skip to true\n");
+             stopAnimation( clickstr_state );
+ 
+@@ -961,8 +961,8 @@ bool ONScripter::keyPressEvent( SDL_KeyboardEvent *event )
+             }
+         }
+         else if ( event->keysym.sym == SDLK_a && mode_ext_flag && !automode_flag ){
+-            automode_flag = true;
+-            skip_mode &= ~SKIP_NORMAL;
++            setInternalAutoMode(true);
++            setInternalSkipMode(false);
+             printf("change to automode\n");
+             stopAnimation( clickstr_state );
+ 
+diff --git a/jni/application/onscripter-20131223/ONScripter_file2.cpp b/jni/application/onscripter-20131223/ONScripter_file2.cpp
+index 715204f..c9eed13 100644
+--- a/jni/application/onscripter-20131223/ONScripter_file2.cpp
++++ b/jni/application/onscripter-20131223/ONScripter_file2.cpp
+@@ -60,8 +60,13 @@ int ONScripter::loadSaveFile2( int file_version )
+     sentence_font.top_xy[1] = readInt();
+     sentence_font.num_xy[0] = readInt();
+     sentence_font.num_xy[1] = readInt();
++#if ANDROID
++    setSentenceFontParamters(readInt(), readInt(), sentence_font.num_xy[0], sentence_font.num_xy[1]);
++    invalidateSentenceFontSize();
++#else
+     sentence_font.font_size_xy[0] = readInt();
+     sentence_font.font_size_xy[1] = readInt();
++#endif
+     sentence_font.pitch_xy[0] = readInt();
+     sentence_font.pitch_xy[1] = readInt();
+     for ( i=0 ; i<3 ; i++ )
+@@ -462,12 +467,21 @@ void ONScripter::saveSaveFile2( bool output_flag )
+     
+     writeInt( sentence_font.top_xy[0], output_flag );
+     writeInt( sentence_font.top_xy[1], output_flag );
++#ifdef ANDROID
++    writeInt( sentence_font.og_num_xy[0], output_flag );
++    writeInt( sentence_font.og_num_xy[1], output_flag );
++    writeInt( sentence_font.og_font_size_xy[0], output_flag );
++    writeInt( sentence_font.og_font_size_xy[1], output_flag );
++    writeInt( sentence_font.og_font_size_xy[0], output_flag );      // pitch_xy[0]
++    writeInt( sentence_font.og_font_size_xy[1], output_flag );      // pitch_xy[1]
++#else
+     writeInt( sentence_font.num_xy[0], output_flag );
+     writeInt( sentence_font.num_xy[1], output_flag );
+     writeInt( sentence_font.font_size_xy[0], output_flag );
+     writeInt( sentence_font.font_size_xy[1], output_flag );
+     writeInt( sentence_font.pitch_xy[0], output_flag );
+     writeInt( sentence_font.pitch_xy[1], output_flag );
++#endif
+     for ( i=0 ; i<3 ; i++ )
+         writeChar( sentence_font.window_color[2-i], output_flag );
+     writeChar( ( sentence_font.is_transparent )?0x00:0xff, output_flag ); 
+diff --git a/jni/application/onscripter-20131223/ONScripter_rmenu.cpp b/jni/application/onscripter-20131223/ONScripter_rmenu.cpp
+index 8188279..e67143d 100644
+--- a/jni/application/onscripter-20131223/ONScripter_rmenu.cpp
++++ b/jni/application/onscripter-20131223/ONScripter_rmenu.cpp
+@@ -207,14 +207,14 @@ void ONScripter::executeSystemMenu()
+ 
+ void ONScripter::executeSystemSkip()
+ {
+-    skip_mode |= SKIP_NORMAL;
++    setInternalSkipMode(true);
+     leaveSystemCall();
+ }
+ 
+ void ONScripter::executeSystemAutomode()
+ {
+-    automode_flag = true;
+-    skip_mode &= ~SKIP_NORMAL;
++    setInternalAutoMode(true);
++    setInternalSkipMode(false);
+     printf("systemcall_automode: change to automode\n");
+     leaveSystemCall();
+ }
+diff --git a/jni/application/onscripter-20131223/ONScripter_sound.cpp b/jni/application/onscripter-20131223/ONScripter_sound.cpp
+index 89517b5..5755599 100644
+--- a/jni/application/onscripter-20131223/ONScripter_sound.cpp
++++ b/jni/application/onscripter-20131223/ONScripter_sound.cpp
+@@ -28,44 +28,10 @@
+ #endif
+ 
+ #ifdef ANDROID
+-extern "C"
+-{
+-#include <jni.h>
+-#include <android/log.h>
+-static JavaVM *jniVM = NULL;
+-static jobject JavaONScripter = NULL;
+-static jmethodID JavaPlayVideo = NULL;
+-
+-JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved)
+-{
+-    jniVM = vm;
+-    return JNI_VERSION_1_2;
+-};
+-
+-JNIEXPORT void JNICALL JNI_OnUnload(JavaVM *vm, void *reserved)
+-{
+-    jniVM = vm;
+-};
+-
+-#ifndef SDL_JAVA_PACKAGE_PATH
+-#error You have to define SDL_JAVA_PACKAGE_PATH to your package path with dots replaced with underscores, for example "com_example_SanAngeles"
+-#endif
+-#define JAVA_EXPORT_NAME2(name,package) Java_##package##_##name
+-#define JAVA_EXPORT_NAME1(name,package) JAVA_EXPORT_NAME2(name,package)
+-#define JAVA_EXPORT_NAME(name) JAVA_EXPORT_NAME1(name,SDL_JAVA_PACKAGE_PATH)
+-
+-JNIEXPORT jint JNICALL JAVA_EXPORT_NAME(ONScripter_nativeInitJavaCallbacks) (JNIEnv * jniEnv, jobject thiz)
+-{
+-    JavaONScripter = jniEnv->NewGlobalRef(thiz);
+-    jclass JavaONScripterClass = jniEnv->GetObjectClass(JavaONScripter);
+-    JavaPlayVideo = jniEnv->GetMethodID(JavaONScripterClass, "playVideo", "([C)V");
+-}
+-}
+-
+-void playVideoAndroid(const char *filename)
++void ONScripter::playVideoAndroid(const char *filename)
+ {
+     JNIEnv * jniEnv = NULL;
+-    jniVM->AttachCurrentThread(&jniEnv, NULL);
++    JNI_VM->AttachCurrentThread(&jniEnv, NULL);
+ 
+     if (!jniEnv){
+         __android_log_print(ANDROID_LOG_ERROR, "ONS", "ONScripter::playVideoAndroid: Java VM AttachCurrentThread() failed");
+diff --git a/jni/application/onscripter-20131223/ONScripter_text.cpp b/jni/application/onscripter-20131223/ONScripter_text.cpp
+index faffae6..af10549 100644
+--- a/jni/application/onscripter-20131223/ONScripter_text.cpp
++++ b/jni/application/onscripter-20131223/ONScripter_text.cpp
+@@ -92,6 +92,15 @@ void ONScripter::drawGlyph( SDL_Surface *dst_surface, FontInfo *info, SDL_Color
+                       &minx, &maxx, &miny, &maxy, &advanced );
+     //printf("min %d %d %d %d %d %d\n", minx, maxx, miny, maxy, advanced,TTF_FontAscent((TTF_Font*)info->ttf_font[0])  );
+ 
++#ifdef ENABLE_ENGLISH
++    // Use the glyth's advance for non-Japanese characters
++    if (IS_TWO_BYTE(text[0])) {
++        info->addMonospacedCharacterAdvance();
++    } else {
++        info->addProportionalCharacterAdvance(advanced);
++    }
++#endif
++
+     static SDL_Color fcol={0xff, 0xff, 0xff}, bcol={0, 0, 0};
+     SDL_Surface *tmp_surface = TTF_RenderGlyph_Shaded((TTF_Font*)info->ttf_font[0], unicode, fcol, bcol);
+     
+@@ -355,6 +364,10 @@ void ONScripter::restoreTextBuffer(SDL_Surface *surface)
+ {
+     text_info.fill( 0, 0, 0, 0 );
+ 
++#ifdef ANDROID
++    reassureSentenceFontSize();
++#endif
++
+     char out_text[3] = { '\0','\0','\0' };
+     FontInfo f_info = sentence_font;
+     f_info.clear();
+@@ -397,20 +410,39 @@ void ONScripter::restoreTextBuffer(SDL_Surface *surface)
+ 
+             if (IS_TWO_BYTE(out_text[0])){
+                 out_text[1] = current_page->text[i+1];
+-                
++
+                 if ( checkLineBreak( current_page->text+i, &f_info ) )
+                     f_info.newLine();
+                 i++;
+             }
+             else{
+                 out_text[1] = 0;
+-                
+-                if (i+1 != current_page->text_count &&
+-                    current_page->text[i+1] != 0x0a){
+-                    out_text[1] = current_page->text[i+1];
+-                    i++;
++            }
++
++#ifdef ENABLE_ENGLISH
++            // Scan text for next whitespace to break on if at the end
++            bool newLineEarly = false;
++            if (out_text[0] == ' ') {
++                char* script = current_page->text;
++                int index = i + 1;
++                int advanced, accum_advance = 0;
++
++                // Scan the next characters till the next space and get the accumulated character advance (word width)
++                while(index < current_page->text_count) {
++                    TTF_GlyphMetrics( (TTF_Font*)f_info.ttf_font[0], script[index], NULL, NULL, NULL, NULL, &advanced );
++                    accum_advance += advanced;
++                    if (script[index] == ' ') break;
++                    index++;
++                }
++
++                // If we draw the next word it will be split to the next line, so make new line before adding word
++                newLineEarly = f_info.willBeEndOfLine(accum_advance);
++                if (newLineEarly) {
++                    f_info.newLine();
+                 }
+             }
++            if (!newLineEarly)
++#endif
+             drawChar( out_text, &f_info, false, false, surface, &text_info );
+         }
+     }
+@@ -781,6 +813,43 @@ bool ONScripter::processText()
+            script_h.getStringBuffer()[ string_buffer_offset ] == '\t' ) string_buffer_offset ++;
+ 
+     if (script_h.getStringBuffer()[string_buffer_offset] == 0x00){
++#ifdef ENABLE_ENGLISH
++        // Check next line for English text and see if it is lowercase then skip new line
++        char* next = script_h.getNext() + 1;
++        if (next[0] == '`') {       // Using 1 Byte English text
++            if (next[1] == ' ') {
++                // See if the first non-spaced character is lowercase, if it is then skip new line
++                int i = 1;
++                while(next[i] == ' ') i++;
++                if (islower(next[i])) {
++                    // Check for the next space in new line after text and see if it fits in previous line
++                    int advanced, accum_advance = 0;
++                    while(next[i] != ' ') {
++                        TTF_GlyphMetrics( (TTF_Font*)sentence_font.ttf_font[0], next[i], NULL, NULL, NULL, NULL, &advanced );
++                        accum_advance += advanced;
++                        i++;
++                    }
++                    if (!sentence_font.willBeEndOfLine(accum_advance)) {
++                        new_line_skip_flag = true;
++                    }
++                }
++            } else if (islower(next[1])) {
++                // Check for the next space in new line and see if it fits in previous line
++                int i = 0, accum_advance = 0, advanced;
++                while(next[i + 1] != ' ') {
++                    TTF_GlyphMetrics( (TTF_Font*)sentence_font.ttf_font[0], next[i + 1], NULL, NULL, NULL, NULL, &advanced );
++                    accum_advance += advanced;
++                    i++;
++                }
++                if (!sentence_font.willBeEndOfLine(accum_advance)) {
++                    // Add a space because there will not be one later
++                    out_text[0] = ' ';
++                    drawChar( out_text, &sentence_font, true, true, accumulation_surface, &text_info );
++                    new_line_skip_flag = true;
++                }
++            }
++        }
++#endif
+         processEOT();
+         return false;
+     }
+@@ -902,7 +971,7 @@ bool ONScripter::processText()
+         string_buffer_offset += 7;
+         return true;
+     }
+-    else if ( ch == '(' && 
++    else if ( ch == '(' && script_h.getCurrent()[0] != '`' &&
+               (!english_mode ||
+                !(script_h.getEndStatus() & ScriptHandler::END_1BYTE_CHAR)) ){
+         current_page->add('(');
+@@ -1011,6 +1080,36 @@ bool ONScripter::processText()
+             num_chars_in_sentence++;
+         }
+         else if (script_h.getEndStatus() & ScriptHandler::END_1BYTE_CHAR){
++#ifdef ENABLE_ENGLISH
++            // Scan text for next whitespace to break on if at the end
++            bool newLineEarly = false;
++            if (ch == ' ') {
++                char* script = script_h.getStringBuffer();
++                int index = string_buffer_offset + 1;
++                int advanced, accum_advance = 0;
++
++                // Scan the next characters till the next space and get the accumulated character advance (word width)
++                while(script[index] != '\0') {
++                    TTF_GlyphMetrics( (TTF_Font*)sentence_font.ttf_font[0], script[index], NULL, NULL, NULL, NULL, &advanced );
++                    accum_advance += advanced;
++                    if (script[index] == ' ') break;
++                    index++;
++                }
++
++                // If we draw the next word it will be split to the next line, so make new line before adding word
++                newLineEarly = sentence_font.willBeEndOfLine(accum_advance);
++                if (newLineEarly) {
++                    sentence_font.newLine();
++                    for (int i=0 ; i<indent_offset ; i++){
++                        current_page->add(0x81);
++                        current_page->add(0x40);
++                        sentence_font.advanceCharInHankaku(2);
++                    }
++                    current_page->add(' ');
++                }
++            }
++            if (!newLineEarly)
++#endif
+             drawChar( out_text, &sentence_font, flush_flag, true, accumulation_surface, &text_info );
+             num_chars_in_sentence++;
+         }
+diff --git a/jni/application/onscripter-20131223/ScriptHandler.h b/jni/application/onscripter-20131223/ScriptHandler.h
+index a95bb85..d9ec175 100644
+--- a/jni/application/onscripter-20131223/ScriptHandler.h
++++ b/jni/application/onscripter-20131223/ScriptHandler.h
+@@ -29,6 +29,11 @@
+ #include <string.h>
+ #include "BaseReader.h"
+ 
++#ifdef ENABLE_ENGLISH
++#define ENABLE_1BYTE_CHAR
++#define FORCE_1BYTE_CHAR
++#endif
++
+ #define IS_TWO_BYTE(x) \
+         ( ((x) & 0xe0) == 0xe0 || ((x) & 0xe0) == 0x80 )
+ 
+diff --git a/jni/application/onscripter-20131223/ScriptParser.h b/jni/application/onscripter-20131223/ScriptParser.h
+index cb7552e..1b9b1d0 100644
+--- a/jni/application/onscripter-20131223/ScriptParser.h
++++ b/jni/application/onscripter-20131223/ScriptParser.h
+@@ -44,6 +44,7 @@
+ #endif
+ 
+ #define DEFAULT_FONT_SIZE 26
++#define DEFAULT_SENTENCE_SCALE 1
+ #define DEFAULT_DIALOG_FONT_SIZE 18
+ 
+ #define DEFAULT_LOOKBACK_NAME0 "uoncur.bmp"
+diff --git a/jni/application/onscripter-20131223/onscripter_main.cpp b/jni/application/onscripter-20131223/onscripter_main.cpp
+index 68a28ad..061b14a 100644
+--- a/jni/application/onscripter-20131223/onscripter_main.cpp
++++ b/jni/application/onscripter-20131223/onscripter_main.cpp
+@@ -130,6 +130,36 @@ JAVA_EXPORT_NAME(ONScripter_nativeGetHeight) ( JNIEnv*  env, jobject thiz )
+ {
+ 	return ons.getHeight();
+ }
++
++JNIEXPORT jint JNICALL
++JAVA_EXPORT_NAME(ONScripter_nativeSetSentenceFontScale) ( JNIEnv*  env, jobject thiz, double scale )
++{
++	if (ONScripter::Sentence_font_scale != scale) {
++		ONScripter::Sentence_font_scale = scale;
++		ons.invalidateSentenceFontSize();
++	}
++}
++
++JNIEXPORT jint JNICALL JAVA_EXPORT_NAME(ONScripter_nativeInitJavaCallbacks) (JNIEnv * jniEnv, jobject thiz)
++{
++    ONScripter::setJavaEnv(jniEnv, thiz);
++}
++
++JNIEXPORT jint JNICALL JAVA_EXPORT_NAME(ONScripter_nativeGetDialogFontSize) (JNIEnv * jniEnv, jobject thiz)
++{
++    return ons.getSentenceFontSize();
++}
++
++JNIEXPORT jint JNICALL JNI_OnLoad(JavaVM *vm, void *reserved)
++{
++    ONScripter::JNI_VM = vm;
++    return JNI_VERSION_1_2;
++};
++
++JNIEXPORT void JNICALL JNI_OnUnload(JavaVM *vm, void *reserved)
++{
++    ONScripter::JNI_VM = vm;
++};
+ }
+ #endif
+ 
