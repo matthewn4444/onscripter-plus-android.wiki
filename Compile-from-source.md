@@ -1,0 +1,65 @@
+This page details how to install Eclipse and setup the environment to compile ONScripter Plus for Android.
+
+## Download the source
+**Git**: `git clone https://github.com/matthewn4444/onscripter-plus-android.git`
+
+**Direct**: [Source zip](https://github.com/matthewn4444/onscripter-plus-android/zipball/master)
+
+## Install Java and Eclipse (Android) SDK
+**Java Environment**: https://www.java.com/en/
+
+**Eclipse with Android**: https://developer.android.com/sdk/index.html
+
+**Android NDK**: http://developer.android.com/tools/sdk/ndk/index.html
+### Windows: 
+
+1. Install [Cygwin](http://cygwin.com/install.html)
+2. When installing, only install **"DLevel -> make"**
+3. Setup Environment variables for cygwin in PATH to point to the bin folder *(C:{path to cywin}/bin;)*
+
+## Configure Eclipse and Android SDK/NDK
+1. Run "Android SDK Manager" and install
+   * Tools/ (All)
+   * Android 2.2 - Api 8 (All)
+   * Extras/ [Support Repo, Support Library, Google USB Driver, Google Web Driver]
+   * Android 4.0+ (anything newer)
+
+2. To setup NDK, from Eclipse open: **"Window -> Preference -> Android -> NDK"** and browse the location of your NDK installation. *C:{folder to ndk}\android-ndk*
+
+## Import project and configure it
+1. Import the project: *File -> Import... -> Android -> Existing Android Code Into Workspace -> [Then find the repo]*
+
+   Import the main project and SherlockActionBar project
+
+2. Add native (NDK) support (if it doesn't have it already)
+   * Right-click the project
+   * "Android Tools -> Add Native Support" (if there is no option for this, then it has support already)
+
+### Windows
+Open the files: "onscripter-plus/jni/freetype/Android.mk" & "onscripter-plus/jni/freetype/Android.mk" 
+
+Change the line 
+
+`APP_SUBDIR := $(firstword $(patsubst $(LOCAL_PATH)/%, %, $(shell C:\Programming\cygwin64\bin\find $(LOCAL_PATH)/onscripter* -type d)))`
+ 
+   And put the correct path (PATH/TO/FIND.EXE) to the cygwin find.exe 
+
+`APP_SUBDIR := $(firstword $(patsubst $(LOCAL_PATH)/%, %, $(shell PATH/TO/FIND.EXE $(LOCAL_PATH)/onscripter* -type d)))`
+
+### Mac OSX/Linux
+
+Open the files: "onscripter-plus/jni/freetype/Android.mk" & "onscripter-plus/jni/freetype/Android.mk" 
+
+Change the line 
+
+`APP_SUBDIR := $(firstword $(patsubst $(LOCAL_PATH)/%, %, $(shell C:\Programming\cygwin64\bin\find $(LOCAL_PATH)/onscripter* -type d)))`
+ 
+to
+
+`APP_SUBDIR := $(firstword $(patsubst $(LOCAL_PATH)/%, %, $(shell find $(LOCAL_PATH)/onscripter* -type d)))`
+
+## Build and run
+From here you can build the application via Eclipse and run it on your device. If any issues you can email matthewn4444@gmail.com
+
+## Updating the ONScripter version
+Since this fork does change the ONScripter's engine, it might be hard to update the source code. The current build uses "ONScripter-20130202" from http://onscripter.sourceforge.jp/onscripter.html
