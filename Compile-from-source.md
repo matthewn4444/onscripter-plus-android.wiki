@@ -61,6 +61,14 @@ to
 ### Build and run
 From here you can build the application via Eclipse and run it on your device. If any issues you can email matthewn4444@gmail.com
 
+### If it crashes when running a game
+Sometimes after trying to build and run, the application is fine but when running a game it might crash. This is because the native support is not setup correctly. If this happens follow the next few steps:
+
+1. Open .project file in notepad or any editor
+2. In the xml section at the bottom, delete the lines inside the `<natures>....<natures>` that has `.cdt` inside.
+3. Open Eclipse and right-click the project and then **Android Tools > Add Native Support**
+4. Compile (it might take a while) and build it
+
 
 ***
 
