@@ -79,8 +79,10 @@ Since this fork does change the ONScripter's engine, it might be hard to update 
 
 2. Delete the folder "onscripter-plus/jni/application/onscripter-20130202" and place the new version there instead
 
-3. Apply the [patch](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/patches/onscripter-20131223.diff) (hopefully it will work without too many conflicts). 
+3. [OLD PATCH] Apply the [patch](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/patches/onscripter-20131223.diff) (hopefully it will work without too many conflicts). 
 
    `git apply --ignore-space-change --ignore-whitespace onscripter-20131223.patch`
 
    Then build a fix merging issues.
+
+   If you would like an up-to-date patch, please email me for one.
