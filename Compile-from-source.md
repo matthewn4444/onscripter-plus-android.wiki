@@ -35,7 +35,8 @@ This page details how to install Eclipse and setup the environment to compile ON
    * Right-click the project
    * "Android Tools -> Add Native Support" (if there is no option for this, then it has support already)
 
-#### Windows
+#### Windows [OLD]
+TODO Update this
 Open the files: "onscripter-plus/jni/freetype/Android.mk" & "onscripter-plus/jni/freetype/Android.mk" 
 
 Change the line 
