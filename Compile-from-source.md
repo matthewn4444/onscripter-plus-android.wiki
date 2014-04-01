@@ -48,7 +48,7 @@ Change the line
 
 `APP_SUBDIR := $(firstword $(patsubst $(LOCAL_PATH)/%, %, $(shell PATH/TO/FIND.EXE $(LOCAL_PATH)/onscripter* -type d)))`
 
-#### Mac OSX/Linux
+#### Mac OSX/Linux [OLD, NEED TO UPDATE DOC]
 
 Open the files: "onscripter-plus/jni/freetype/Android.mk" & "onscripter-plus/jni/freetype/Android.mk" 
 
