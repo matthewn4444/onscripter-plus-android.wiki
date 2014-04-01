@@ -37,6 +37,7 @@ This page details how to install Eclipse and setup the environment to compile ON
 
 #### Windows [OLD]
 TODO Update this
+
 Open the files: "onscripter-plus/jni/freetype/Android.mk" & "onscripter-plus/jni/freetype/Android.mk" 
 
 Change the line 
