@@ -1,5 +1,3 @@
-# Features
-
 ### Change default game folder
 1. Go to settings (the wrench in the top right corner of game selection menu)
 
@@ -23,11 +21,3 @@ In settings or in-game settings, you are able to hide controls and swipe gesture
 The original ONScripter app did not support English proportional font, but now you can use any ".ttf" font
 
 ![English font](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/english-proportional-font.png)
-
-# Setup
-
-View [here](https://github.com/matthewn4444/onscripter-plus-android/wiki/Setting-up-a-Visual-Novel)
-
-# Compile From Source
-
-View [here]()
