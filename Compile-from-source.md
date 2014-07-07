@@ -27,11 +27,11 @@ This page details how to install Eclipse and setup the environment to compile ON
 2. To setup NDK, from Eclipse open: **"Window -> Preference -> Android -> NDK"** and browse the location of your NDK installation. *C:{folder to ndk}\android-ndk*
 
 ### Import project and configure it
-1. Import the project: *File -> Import... -> Android -> Existing Android Code Into Workspace -> [Then find the repo]*
+1. Import the projects: *File -> Import... -> Android -> Existing Android Code Into Workspace -> [Then find the repos]*
 
-   Import the main project and SherlockActionBar project
+   - Import the main project, ONScripter (library) and SherlockActionBar project
 
-2. Add native (NDK) support (if it doesn't have it already)
+2. Add native (NDK) support (if it doesn't have it already) to the ONScripter library
    * Right-click the project
    * "Android Tools -> Add Native Support" (if there is no option for this, then it has support already)
 
