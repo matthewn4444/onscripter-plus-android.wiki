@@ -1,3 +1,7 @@
+# Compile From Source
+
+# Features
+
 ### Change default game folder
 1. Go to settings (the wrench in the top right corner of game selection menu)
 
