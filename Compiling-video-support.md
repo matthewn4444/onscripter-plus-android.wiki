@@ -22,7 +22,7 @@ The following will show you how to build the video specifically for ONScripter P
 
 3. Import project to Eclipse and make sure that **ONScripter Plus** project has **VPlayer_lib** as a project
 
-4. Give VPlayer_lib native support (right-click _*VPlayer_lib*_ > Android Tools > Add Native Support)
+4. Give VPlayer_lib native support (right-click _*VPlayer_lib*_ > Android Tools > Add Native Support) if it does not already have it
 
 4. Build the entire project (or just build **VPlayer_lib**) and you should be good to go.
 
