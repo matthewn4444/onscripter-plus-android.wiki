@@ -38,7 +38,7 @@ This way, you have to compile VPlayer. You would do this if you need to edit the
 
 5. At this point, you should follow the other instructions (importing into Eclipse and building this project).
 
-## Build ONScripter Plus without building VPlayer_lib
+## Build Project without building VPlayer_lib
 
 This is the easiest method because you do not need to compile VPlayer_lib at all since I provide the prebuilt binaries.
 
