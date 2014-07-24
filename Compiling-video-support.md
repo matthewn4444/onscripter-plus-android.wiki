@@ -26,7 +26,7 @@ The following will show you how to build the video specifically for ONScripter P
 
 4. Build the entire project (or just build **VPlayer_lib**) and you should be good to go.
 
-## Build VPlayer_lib with FFmpeg prebuilt
+### Build VPlayer_lib with FFmpeg prebuilt
 
 This way, you have to compile VPlayer. You would do this if you need to edit the VPlayer source code. If you just want to compile ONScripter with video support, do the other [one](#build-project-without-building-vplayer_lib).
 
@@ -40,7 +40,7 @@ This way, you have to compile VPlayer. You would do this if you need to edit the
 
 5. At this point, you should follow the other instructions (importing into Eclipse and building this project).
 
-## Build Project without building VPlayer_lib
+### Build Project without building VPlayer_lib
 
 This is the easiest method because you do not need to compile VPlayer_lib at all since I provide the prebuilt binaries.
 
