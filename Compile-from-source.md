@@ -28,7 +28,6 @@ This page details how to install Eclipse and setup the environment to compile ON
 
 ### Import project and configure it
 1. Import the projects: *File -> Import... -> Android -> Existing Android Code Into Workspace -> [Then find the repos]*
-
    - Import the main project, ONScripter (library) and SherlockActionBar project
 
 2. Add native (NDK) support (if it doesn't have it already) to the ONScripter library
