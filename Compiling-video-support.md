@@ -28,7 +28,7 @@ The following will show you how to build the video specifically for ONScripter P
 
 ### Build VPlayer_lib with FFmpeg prebuilt
 
-This way, you have to compile VPlayer. You would do this if you need to edit the VPlayer source code. If you just want to compile ONScripter with video support, do the other [one](#build-project-without-building-vplayer_lib).
+This way, you have to [compile VPlayer](https://github.com/matthewn4444/VPlayer_lib/wiki/Compiling-VPlayer). You would do this if you need to edit the VPlayer source code. If you just want to compile ONScripter with video support, do the other [one](#build-project-without-building-vplayer_lib).
 
 1. Download the binaries from the release page. (v1.1.10 [here](https://github.com/matthewn4444/onscripter-plus-android/releases/download/v1.1.10/vplayer_lib_ffmpeg_prebuilt_shared_ONScripter.zip))
 
