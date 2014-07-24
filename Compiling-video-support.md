@@ -2,7 +2,7 @@ Since version 1.1.10, video has been added for games that uses them (such as [se
 
 This uses FFmpeg for Android as a base. The library is [here](https://github.com/matthewn4444/VPlayer_lib) which was forked from [AndroidFFmpeg](https://github.com/appunite/AndroidFFmpeg). You can read the enhancements and how to build there.
 
-For ONScripter Plus, I have trimmed the FFmpeg to run only MPEG and AVI files (MPEG1,2,3,4 video and MP2 and MP3 audio).
+For ONScripter Plus, I have trimmed the FFmpeg to run only MPEG and AVI files (MPEG1,2,3,4 video and MP2 and MP3 audio). Usually FFmpeg for Android is over 30mb large (packed 3.5mb in the APK), limiting the codecs, this project now compiles binaries to about 1.3mb.
 
 The following will show you how to build the video specifically for ONScripter Plus.
 
