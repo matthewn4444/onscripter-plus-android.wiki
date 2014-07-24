@@ -34,6 +34,10 @@ This page details how to install Eclipse and setup the environment to compile ON
    * Right-click the project
    * "Android Tools -> Add Native Support" (if there is no option for this, then it has support already)
 
+3. Add the video submodule, configure and compile it
+   - Read how to compile [VPlayer_lib with ONScripter Plus](https://github.com/matthewn4444/onscripter-plus-android/wiki/Compiling-video-support#build-project-without-building-vplayer_lib) for more details
+   - Alternatively, you can remove video altogether by deleting lines of code out of the ONScripterGame fragment to not play video
+
 #### Windows [OLD]
 TODO Update this
 
