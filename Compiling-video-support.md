@@ -46,6 +46,8 @@ This is the easiest method because you do not need to compile VPlayer_lib at all
 
 1. Download the prebuilt binaries (v1.1.10 [here](https://github.com/matthewn4444/onscripter-plus-android/releases/download/v1.1.10/vplayer_lib_prebuilt_shared_ONScripter.zip))
 
-2. Unzip and copy them to the root of ONScripter Plus project (the file structure is the same)
+2. Download VPlayer library dependencies [here](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.0/vplayer_dependency_src.zip). These files are pre-fetched so you do not need to find them or download the source code for FFmpeg.
+
+2. Unzip and copy both of them to the root of ONScripter Plus project (the file structure is the same)
 
 3. Now you follow the rest of the instructions (import to Eclipse and compile ONScripter Plus project)
