@@ -6,13 +6,30 @@ The links for these games are sent to vndb.org which is a visual novel database.
 
 # All Ages
 
-|Japanese Name|English Name|Freeware|Supported|Link|
+## Playable
+
+|Japanese Name|English Name|Freeware|Link|
 |---|---|:---:|---|:---:|
-ある冬の物語|Aru Fuyu no Monogatari|No|Yes|http://vndb.org/v288|
+ナルキッソス, ナルキ, 水仙|Narcissu|Yes|http://vndb.org/v10
+Summer Girl ―夏の少女とボク―|Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
+BluePrints～ミライへのミチしるべ～|BluePrints|Yes|http://www.infinity-s.jp/products/novel/blueprints/
+うみねこのなく頃に|	Umineko no Naku Koro ni|Yes (only ep 1)|http://vndb.org/v24
+40日40夜の雨|40 Days and 40 Nights of Rain|Yes|http://vndb.org/v39
+NOeSIS～嘘を吐いた記憶の物語～|NOeSIS ~Uso wo Tsuita Kioku no Monogatari~|Yes|http://vndb.org/v11029
+私のリアルは充実しすぎている|Watashi no Real wa Juujitsu Shisugiteiru|Yes|http://vndb.org/v13321
+常世の星空|Tokoyo no Hoshizora|Yes|http://vndb.org/v52
+夏の日のレザナンス|Natsu no Hi no Resonance|Yes|http://vndb.org/v8
+夜蝶綺譚|Ballad of an Evening Butterfly|Yes|http://vndb.org/v91
+ある冬の物語|Aru Fuyu no Monogatari|No|http://vndb.org/v288
 
-[ナルキッソス, ナルキ, 水仙|Narcissu](http://vndb.org/v10) **Freeware**
 
-[Narcissu Side 2nd](http://vndb.org/v70) **Not supported yet, uses ONScripter-en**
+## Not really playable
+
+|Japanese Name|English Name|Freeware|Reason|Link|
+|---|---|:---:|---|:---:|
+---|Narcissu Side 2nd|Yes|ONScripter-en not supported yet, Japanese is playable|http://vndb.org/v70
+
+
 
 
 
@@ -20,8 +37,25 @@ The links for these games are sent to vndb.org which is a visual novel database.
 
 **ONScripter Plus is an application does not have an adult rating. It is your decision to purchase/download and play adult games on this application!**
 
-[歌月十夜|Kagetsu Tooya](http://vndb.org/v47)
+|Japanese Name|English Name|Freeware|Link|
+|---|---|:---:|---|:---:|
+歌月十夜|Kagetsu Tooya|No|http://vndb.org/v47
+もんむす・くえすと!中章 ～負ければ妖女に犯される～|Monster Girl Quest|No|http://vndb.org/v7853
+月姫|Tsukihime|No|http://vndb.org/v7
+シークレットゲーム|	Secret Game|No|http://vndb.org/v1099
 
+## Not really playable
+|Japanese Name|English Name|Freeware|Reason|Link|
+|---|---|:---:|---|:---:|
+沙耶の唄|Saya no Uta|No|Ponscripter not supported yet|http://vndb.org/v97
+
+## Convert Games
+
+These games require you to convert the game for ONScripter, sometimes you can find the game online already...
+
+|Japanese Name|English Name|Freeware|Convert Page|Link|
+|---|---|:---:|---|:---:|
+美少女万華鏡 ―呪われし伝説の少女―|Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|http://arukid.tistory.com/36|http://vndb.org/v8038
 
 ## Japanese|日本語|일본어
 
