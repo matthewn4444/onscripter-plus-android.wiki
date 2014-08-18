@@ -10,7 +10,7 @@ The links for these games are sent to vndb.org which is a visual novel database.
 
 |Japanese Name|English Name|Freeware|Link|
 |---|---|:---:|---|:---:|
-ナルキッソス, ナルキ, 水仙|Narcissu|Yes|http://vndb.org/v10
+ナルキッソス, ナルキ, 水仙<br>Narcissu||Yes|http://vndb.org/v10
 Summer Girl ―夏の少女とボク―|Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
 BluePrints～ミライへのミチしるべ～|BluePrints|Yes|http://www.infinity-s.jp/products/novel/blueprints/
 うみねこのなく頃に|	Umineko no Naku Koro ni|Yes (only ep 1)|http://vndb.org/v24
