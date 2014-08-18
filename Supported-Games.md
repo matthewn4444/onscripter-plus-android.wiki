@@ -8,7 +8,7 @@ The links for these games are sent to vndb.org which is a visual novel database.
 
 ## Playable
 
-|Japanese Name|Freeware|Link|
+|Name|Free|Link|
 |---|:---:|---|:---:|
 ナルキッソス, ナルキ, 水仙<br>Narcissu||Yes|http://vndb.org/v10
 Summer Girl ―夏の少女とボク―<br>Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
