@@ -53,8 +53,8 @@ Narcissu Side 2nd|Yes|_ONScripter-en_ not supported yet<br>Japanese is playable|
 恋人は男の娘<br>Koibito wa Otoko no Ko|No|http://vndb.org/v6303
 ミス, 影探しADV MYTH-ミス-<br>Myth|No|http://vndb.org/v1056
 Queen of Darkness|No|http://vndb.org/v1923
-レイプ×逆レイプ|Rape × Gyaku Rape|No|http://vndb.org/v8071
-サナララ|Sanarara|No|http://vndb.org/v1510
+レイプ×逆レイプ<br>Rape × Gyaku Rape|No|http://vndb.org/v8071
+サナララ<br>Sanarara|No|http://vndb.org/v1510
 
 ## Convert Games
 
