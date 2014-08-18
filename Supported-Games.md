@@ -49,7 +49,7 @@ Narcissu Side 2nd|Yes|_ONScripter-en_ not supported yet<br>Japanese is playable|
 
 These games require you to convert the game for ONScripter, sometimes you can find the game online already...
 
-|Name|Free|Convert Page|Link|
+|Name|Free|Convert|Link|
 |---|:---:|:---:|:---:|
 美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|http://arukid.tistory.com/36|http://vndb.org/v8038
 
