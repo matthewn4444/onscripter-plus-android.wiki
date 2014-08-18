@@ -12,7 +12,7 @@ The links for these games are sent to vndb.org which is a visual novel database.
 |---|:---:|:---:|
 ナルキッソス, ナルキ, 水仙<br>Narcissu|Yes|http://vndb.org/v10
 Summer Girl ―夏の少女とボク―<br>Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
-BluePrints～ミライへのミチしるべ～|Yes|http://www.infinity-s.jp/products/novel/blueprints/
+BluePrints～ミライへのミチしるべ～|Yes|[Homepage](http://www.infinity-s.jp/products/novel/blueprints/)
 うみねこのなく頃に<br>Umineko no Naku Koro ni|Yes (only ep 1)|http://vndb.org/v24
 40日40夜の雨<br>40 Days and 40 Nights of Rain|Yes|http://vndb.org/v39
 NOeSIS～嘘を吐いた記憶の物語～<br>NOeSIS ~Uso wo Tsuita Kioku no Monogatari~|Yes|http://vndb.org/v11029
@@ -55,6 +55,7 @@ Narcissu Side 2nd|Yes|_ONScripter-en_ not supported yet<br>Japanese is playable|
 Queen of Darkness|No|http://vndb.org/v1923
 レイプ×逆レイプ<br>Rape × Gyaku Rape|No|http://vndb.org/v8071
 サナララ<br>Sanarara|No|http://vndb.org/v1510
+俺の妹がこんなにエロいわけがない|No|[DLSite](http://www.dlsite.com/maniax/work/=/product_id/RJ085801)
 
 ## Convert Games
 
@@ -78,11 +79,28 @@ These games are **not free**.
 もろびとこぞりて ～Joy to the World! The Lord is come～<br>Morobito Kozorite ~Joy to the World! The Lord is come~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-178.html)|http://vndb.org/v6474
 青空の見える丘<br>Aozora no Mieru Oka|[Link](http://harupspgame.blog64.fc2.com/blog-entry-173.html)|http://vndb.org/v1073
 あかね色に染まる坂<br>Akane Iro ni Somaru Saka|[Link](http://harupspgame.blog64.fc2.com/blog-entry-174.html)|http://vndb.org/v547
-星空へ架かる橋|Hoshizora e Kakaru Hashi|[Link](http://harupspgame.blog64.fc2.com/blog-entry-176.html)|http://vndb.org/v2968
+星空へ架かる橋<br>Hoshizora e Kakaru Hashi|[Link](http://harupspgame.blog64.fc2.com/blog-entry-176.html)|http://vndb.org/v2968
 めがちゅ! -Megamisama Chuuihou-<br>Megachu! -Megamisama Chuuihou-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-60.html)|http://vndb.org/v762
 きみはぐ<br>Kimihagu|[Link](http://harupspgame.blog64.fc2.com/blog-entry-7.html)|http://vndb.org/v571
 そらうた<br>Sorauta|[Link](http://harupspgame.blog64.fc2.com/blog-entry-56.html)|http://vndb.org/v1053
 ほしうた<br>Hoshiuta|[Link](http://harupspgame.blog64.fc2.com/blog-entry-55.html)|http://vndb.org/v1002
+昇龍戦姫 天夢<br>Shouryuu Senki Tenmu|[Link](http://harupspgame.blog64.fc2.com/blog-entry-83.html)|http://vndb.org/v3052
+アイオンガーデン<br>Aion Garden|[Link](http://harupspgame.blog64.fc2.com/blog-entry-84.html)|http://vndb.org/v809
+あい☆きゃん<br>I ☆ Can|[Link](http://harupspgame.blog64.fc2.com/blog-entry-86.html)|http://vndb.org/v2205
+女神大戦<br>Megami Taisen|[Link](http://harupspgame.blog64.fc2.com/blog-entry-87.html)|http://vndb.org/v520
+StarTRain|[Link](http://harupspgame.blog64.fc2.com/blog-entry-8.html)|http://vndb.org/v1024
+夏空少女<br>Kakuu Shoujo|[Link](http://harupspgame.blog64.fc2.com/blog-entry-9.html)|http://vndb.org/v4319
+姫様限定<br>Hime-sama Gentei|[Link](http://harupspgame.blog64.fc2.com/blog-entry-187.html)|http://vndb.org/v5783
+プリンセスラバー<br>Princess Lover!|[Link](http://harupspgame.blog64.fc2.com/blog-entry-44.html)|http://vndb.org/v765
+ワルキューレロマンツェ<br>Walkure Romanze ~Shoujo Kishi Monogatari~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-190.html)|http://vndb.org/v4041
+WGA, ウィザードガールアンビシャス<br>Wizard Girl Ambitious|[Link](http://harupspgame.blog64.fc2.com/blog-entry-50.html)|http://vndb.org/v1157
+こんな娘がいたら僕はもう…!!<br>Konna Ko ga Itara, Boku wa Mou...!!|[Link](http://harupspgame.blog64.fc2.com/blog-entry-3.html)|http://vndb.org/v86
+ア・プロフィール<br>A Profile|[Link](http://harupspgame.blog64.fc2.com/blog-entry-14.html)|http://vndb.org/v1894
+処女はお姉さまに恋してる ～2人のエルダー～<br>Otome wa Boku ni Koishiteru ~Futari no Elder~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-142.html)|http://vndb.org/v3861
+とっぱら～ざしきわらしのはなし～<br>Toppara ~Zashikiwarashi no Hanashi~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-145.html)|http://vndb.org/v963
+つよきす３学期<br>Tsuyokiss 3gakki|[Link](http://harupspgame.blog64.fc2.com/blog-entry-168.html)|http://vndb.org/v6173
+ナギサの<br>Nagisa no|[Link](http://harupspgame.blog64.fc2.com/blog-entry-80.html)|http://vndb.org/v401
+
 
 
 
