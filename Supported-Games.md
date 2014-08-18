@@ -8,19 +8,19 @@ The links for these games are sent to vndb.org which is a visual novel database.
 
 ## Playable
 
-|Japanese Name|English Name|Freeware|Link|
-|---|---|:---:|---|:---:|
+|Japanese Name|Freeware|Link|
+|---|:---:|---|:---:|
 ナルキッソス, ナルキ, 水仙<br>Narcissu||Yes|http://vndb.org/v10
-Summer Girl ―夏の少女とボク―|Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
-BluePrints～ミライへのミチしるべ～|BluePrints|Yes|http://www.infinity-s.jp/products/novel/blueprints/
-うみねこのなく頃に|	Umineko no Naku Koro ni|Yes (only ep 1)|http://vndb.org/v24
-40日40夜の雨|40 Days and 40 Nights of Rain|Yes|http://vndb.org/v39
-NOeSIS～嘘を吐いた記憶の物語～|NOeSIS ~Uso wo Tsuita Kioku no Monogatari~|Yes|http://vndb.org/v11029
-私のリアルは充実しすぎている|Watashi no Real wa Juujitsu Shisugiteiru|Yes|http://vndb.org/v13321
-常世の星空|Tokoyo no Hoshizora|Yes|http://vndb.org/v52
-夏の日のレザナンス|Natsu no Hi no Resonance|Yes|http://vndb.org/v8
-夜蝶綺譚|Ballad of an Evening Butterfly|Yes|http://vndb.org/v91
-ある冬の物語|Aru Fuyu no Monogatari|No|http://vndb.org/v288
+Summer Girl ―夏の少女とボク―<br>Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
+BluePrints～ミライへのミチしるべ～<br>BluePrints|Yes|http://www.infinity-s.jp/products/novel/blueprints/
+うみねこのなく頃に<br>Umineko no Naku Koro ni|Yes (only ep 1)|http://vndb.org/v24
+40日40夜の雨<br>40 Days and 40 Nights of Rain|Yes|http://vndb.org/v39
+NOeSIS～嘘を吐いた記憶の物語～<br>NOeSIS ~Uso wo Tsuita Kioku no Monogatari~|Yes|http://vndb.org/v11029
+私のリアルは充実しすぎている<br>Watashi no Real wa Juujitsu Shisugiteiru|Yes|http://vndb.org/v13321
+常世の星空<br>Tokoyo no Hoshizora|Yes|http://vndb.org/v52
+夏の日のレザナンス<br>Natsu no Hi no Resonance|Yes|http://vndb.org/v8
+夜蝶綺譚<br>Ballad of an Evening Butterfly|Yes|http://vndb.org/v91
+ある冬の物語<br>Aru Fuyu no Monogatari|No|http://vndb.org/v288
 
 
 ## Not really playable
