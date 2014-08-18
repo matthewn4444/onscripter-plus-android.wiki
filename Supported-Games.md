@@ -64,7 +64,7 @@ These games are **not free**.
 
 |Name|Convert|Convert|Link|
 |---|:---:|:---:|:---:|
-美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|http://harupspgame.blog64.fc2.com/blog-entry-200.html|http://vndb.org/v8038
+美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|[Link](http://harupspgame.blog64.fc2.com/blog-entry-200.html)|http://vndb.org/v8038
 暁の護衛 ～罪深き終末論～<br>Akatsuki no Goe<br>새벽의 호위|No|---|http://vndb.org/v3271
 
 ## Not really playable
