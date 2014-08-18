@@ -20,7 +20,14 @@ NOeSIS～嘘を吐いた記憶の物語～<br>NOeSIS ~Uso wo Tsuita Kioku no Mon
 常世の星空<br>Tokoyo no Hoshizora|Yes|http://vndb.org/v52
 夏の日のレザナンス<br>Natsu no Hi no Resonance|Yes|http://vndb.org/v8
 夜蝶綺譚<br>Ballad of an Evening Butterfly|Yes|http://vndb.org/v91
+悪の教科書 Textbook Of Evil<br>Aku no Kyoukasho - Textbook of Evil|Yes|http://vndb.org/v3109
+男土下座地獄<br>Otoko Dogeza Jigoku|Yes|http://vndb.org/v53
 ある冬の物語<br>Aru Fuyu no Monogatari|No|http://vndb.org/v288
+彼岸花の咲く夜に 第一夜<br>Higanbana no Saku Yoru ni - Dai Ichi Ya|No|http://vndb.org/v7576
+ひぐらしのなく頃に<br>Higurashi no Naku Koro ni|No|http://vndb.org/v67
+ひぐらしのなく頃に解<br>Higurashi no Naku Koro ni Kai|No|http://vndb.org/v68
+浄火の紋章<br>Jouka no Monshou|No|http://vndb.org/v1390
+Queen of Darkness 暗黑女王外传 the Second Reproduction|No|http://vndb.org/v3319
 
 
 ## Not really playable
@@ -38,22 +45,32 @@ Narcissu Side 2nd|Yes|_ONScripter-en_ not supported yet<br>Japanese is playable|
 歌月十夜<br>Kagetsu Tooya|No|http://vndb.org/v47
 もんむす・くえすと!中章 ～負ければ妖女に犯される～<br>Monster Girl Quest|No|http://vndb.org/v7853
 月姫<br>Tsukihime|No|http://vndb.org/v7
-シークレットゲーム<br>Secret Game|No|http://vndb.org/v1099
-
-## Not really playable
-|Name|Free|Comment|Link|
-|---|:---:|---|:---:|
-沙耶の唄<br>Saya no Uta|No|_Ponscripter_ not supported yet|http://vndb.org/v97
+シークレットゲーム<br>Secret Game (Killer Queen)|No|http://vndb.org/v1099
+ふたご＋かんご<br>Futago + Kango|No|http://vndb.org/v6417
+ふたなりあそび<br>Futanari Asobi|No|http://vndb.org/v5905
+冬は幻の鏡<br>Fuyu wa Maboroshi no Kagami|No|http://vndb.org/v1344
+銀色<br>Gin'iro|No|http://vndb.org/v915
+恋人は男の娘|Koibito wa Otoko no Ko|No|http://vndb.org/v6303
+ミス, 影探しADV MYTH-ミス-|Myth|No|http://vndb.org/v1056
+Queen of Darkness|No|http://vndb.org/v1923
+レイプ×逆レイプ|Rape × Gyaku Rape|No|http://vndb.org/v8071
+サナララ|Sanarara|No|http://vndb.org/v1510
 
 ## Convert Games
 
 These games require you to convert the game for ONScripter, sometimes you can find the game online already...
 
-|Name|Free|Convert|Link|
+These games are **not free**.
+
+|Name|Convert|Link|
 |---|:---:|:---:|:---:|
-美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|http://arukid.tistory.com/36|http://vndb.org/v8038
+美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|http://harupspgame.blog64.fc2.com/blog-entry-200.html|http://vndb.org/v8038
+暁の護衛 ～罪深き終末論～<br>Akatsuki no Goe<br>새벽의 호위|No|http://vndb.org/v3271
 
-
+## Not really playable
+|Name|Free|Comment|Link|
+|---|:---:|---|:---:|
+沙耶の唄<br>Saya no Uta|No|_Ponscripter_ not supported yet|http://vndb.org/v97
 
 
 
