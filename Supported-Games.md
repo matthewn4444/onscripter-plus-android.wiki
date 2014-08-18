@@ -62,10 +62,29 @@ These games require you to convert the game for ONScripter, sometimes you can fi
 
 These games are **not free**.
 
-|Name|Convert|Convert|Link|
+|Name|Convert|Link|
 |---|:---:|:---:|:---:|
-美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|No|[Link](http://harupspgame.blog64.fc2.com/blog-entry-200.html)|http://vndb.org/v8038
-暁の護衛 ～罪深き終末論～<br>Akatsuki no Goe<br>새벽의 호위|No|---|http://vndb.org/v3271
+美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-200.html)|http://vndb.org/v8038
+暁の護衛 ～罪深き終末論～<br>Akatsuki no Goe<br>새벽의 호위|---|http://vndb.org/v3271
+木洩れ陽のノスタルジーカ<br>Komorebi no Nostalgica|[Link](http://harupspgame.blog64.fc2.com/blog-entry-213.html)|http://vndb.org/v10958
+恋する乙女と守護の楯 The Code Name is "SHIELD 9"<br>Koisuru Otome to Shugo no Tate - The Code Name is "Shield 9"|[Link](http://harupspgame.blog64.fc2.com/blog-entry-4.html)|http://vndb.org/v370
+キミの声がきこえる<br>Kimi no Koe ga Kikoeru|[Link](http://harupspgame.blog64.fc2.com/blog-entry-5.html)|http://vndb.org/v364
+プリンセスフロンティア<br>Princess Frontier|[Link](http://harupspgame.blog64.fc2.com/blog-entry-16.html)|http://vndb.org/v1338
+ひだまり<br>Hidamari|[Link](http://harupspgame.blog64.fc2.com/blog-entry-18.html)|http://vndb.org/v345
+ライクアバトラー<br>	Like a Butler|[Link](http://harupspgame.blog64.fc2.com/blog-entry-63.html)|http://vndb.org/v1313
+かしましコミュニケーション<br>Kashimashi Communication|[Link](http://harupspgame.blog64.fc2.com/blog-entry-125.html)|http://vndb.org/v2908
+赤線街路～昭和33年の初雪～<br>Akasen Gairo ~Shouwa 33 Nen no Hatsuyuki~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-88.html)|http://vndb.org/v249
+フォルト！！<br>Fault!!|[Link](http://harupspgame.blog64.fc2.com/blog-entry-77.html)|http://vndb.org/v1648
+もろびとこぞりて ～Joy to the World! The Lord is come～<br>Morobito Kozorite ~Joy to the World! The Lord is come~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-178.html)|http://vndb.org/v6474
+青空の見える丘<br>Aozora no Mieru Oka|[Link](http://harupspgame.blog64.fc2.com/blog-entry-173.html)|http://vndb.org/v1073
+あかね色に染まる坂<br>Akane Iro ni Somaru Saka|[Link](http://harupspgame.blog64.fc2.com/blog-entry-174.html)|http://vndb.org/v547
+星空へ架かる橋|Hoshizora e Kakaru Hashi|[Link](http://harupspgame.blog64.fc2.com/blog-entry-176.html)|http://vndb.org/v2968
+めがちゅ! -Megamisama Chuuihou-<br>Megachu! -Megamisama Chuuihou-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-60.html)|http://vndb.org/v762
+きみはぐ<br>Kimihagu|[Link](http://harupspgame.blog64.fc2.com/blog-entry-7.html)|http://vndb.org/v571
+そらうた<br>Sorauta|[Link](http://harupspgame.blog64.fc2.com/blog-entry-56.html)|http://vndb.org/v1053
+ほしうた<br>Hoshiuta|[Link](http://harupspgame.blog64.fc2.com/blog-entry-55.html)|http://vndb.org/v1002
+
+
 
 ## Not really playable
 |Name|Free|Comment|Link|
