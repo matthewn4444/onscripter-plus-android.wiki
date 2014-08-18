@@ -29,6 +29,16 @@ NOeSIS～嘘を吐いた記憶の物語～<br>NOeSIS ~Uso wo Tsuita Kioku no Mon
 浄火の紋章<br>Jouka no Monshou|No|http://vndb.org/v1390
 Queen of Darkness 暗黑女王外传 the Second Reproduction|No|http://vndb.org/v3319
 
+## Convert Games
+
+These games require you to convert the game for ONScripter, sometimes you can find the game online already...
+
+These games are **not free**.
+
+|Name|Convert|Link|
+|---|:---:|:---:|:---:|
+ナルキッソス３ｒｄ　～Die Dritte Welt～<br>Narcissu 3rd -Die Dritte Welt-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-81.html)|http://vndb.org/v1542
+
 
 ## Not really playable
 
@@ -100,9 +110,16 @@ WGA, ウィザードガールアンビシャス<br>Wizard Girl Ambitious|[Link](
 とっぱら～ざしきわらしのはなし～<br>Toppara ~Zashikiwarashi no Hanashi~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-145.html)|http://vndb.org/v963
 つよきす３学期<br>Tsuyokiss 3gakki|[Link](http://harupspgame.blog64.fc2.com/blog-entry-168.html)|http://vndb.org/v6173
 ナギサの<br>Nagisa no|[Link](http://harupspgame.blog64.fc2.com/blog-entry-80.html)|http://vndb.org/v401
+チュートリアルサマー<br>Tutorial Summer|[Link](http://harupspgame.blog64.fc2.com/blog-entry-17.html)|http://vndb.org/v4615
+あまなつ -あるまなつのはじめてのお話-<br>Amanatsu -Aru Manatsu no Hajimete no Ohanashi-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-11.html)|http://vndb.org/v252
+ぶらばん！<br>Bra-ban!|[Link](http://harupspgame.blog64.fc2.com/blog-entry-19.html)|http://vndb.org/v532
+ボクがワタシになった理由～女装計画～<br>Boku ga Watashi ni Natta Wake ~Josou Keikaku~|[Link](http://harupspgame.blog64.fc2.com/blog-entry-144.html)|http://vndb.org/v2513
+ガンナイトガール<br>Gun Knight Girl|[Link](http://harupspgame.blog64.fc2.com/blog-entry-209.html)|http://vndb.org/v10614
+恋剣乙女<br>Koiken Otome|[Link](http://harupspgame.blog64.fc2.com/blog-entry-207.html)|http://vndb.org/v10608
+かみデレ<br>Kamidere|[Link](http://harupspgame.blog64.fc2.com/blog-entry-202.html)|http://vndb.org/v10463
+夏空カナタ<br>Natsuzora Kanata|[Link](http://harupspgame.blog64.fc2.com/blog-entry-201.html)|http://vndb.org/v701
 
-
-
+(At 48....)
 
 ## Not really playable
 |Name|Free|Comment|Link|
