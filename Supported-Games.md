@@ -52,6 +52,7 @@ Narcissu Side 2nd|Yes|_ONScripter-en_ not supported yet<br>Japanese is playable|
 
 |Name|Free|Link|
 |---|:---:|:---:|
+加奈～いもうと～<br>http://vndb.org/v2|No|http://vndb.org/v2
 歌月十夜<br>Kagetsu Tooya|No|http://vndb.org/v47
 もんむす・くえすと!中章 ～負ければ妖女に犯される～<br>Monster Girl Quest|No|http://vndb.org/v7853
 月姫<br>Tsukihime|No|http://vndb.org/v7
