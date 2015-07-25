@@ -21,7 +21,7 @@ The following will show you how to build the video specifically for ONScripter P
 4. Download the [prebuilt libraries](https://github.com/matthewn4444/onscripter-plus-android/releases/download/v1.2.3/vplayer_lib_ffmpeg_prebuilt_shared_ONScripter.zip) and extract it on root (matching the folder names).
 
 5. Get the ffmpeg headers by **ONE OF THE FOLLOWING**:
-   1. **Unzip and extract** the [dependencies](https://github.com/matthewn4444/VPlayer_lib/releases/download/0.3.2/vplayer_dependency_src.zip) from root folder (this should add folders to VPlayer_library/jni/)
+   1. **Unzip and extract** the [dependencies](https://github.com/matthewn4444/VPlayer_lib/releases/download/v0.3.2/vplayer_dependency_src.zip) from root folder (this should add folders to VPlayer_library/jni/)
    2. **OR** Run the script **/{root}/VPlayer_lib/VPlayer_library/jni/setup.sh**.
 
    Your folder structure should look like this under /jni
