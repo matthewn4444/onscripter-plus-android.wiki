@@ -11,7 +11,7 @@ These instructions detail how to take an ONScripter game from your PC to be able
 2. Install the game on your operating system
 
 ### Copy the files to SD card / phone
-1. Go to the files of the game and look for the following files (bold is manditory):
+1. Go to the files of the game and look for the following files (bold is manditory), if you want,** you can copy all the files or the entire game folder, it will work as well**:
     * **nscript.dat** (holds the script and events of the game)
     * **any folder that might be important to the game** (sound folder, movies etc)
     * **/savedata** (folder varies in name; this holds the save data)
