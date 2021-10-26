@@ -1,33 +1,32 @@
-**DISCLAIMER:** These are games that use the ONScripter Plus engine (work in progress list), it does not mean all games have 100% working compatibility. However if a games does not work, you can email me at matthewn4444@gmail.com to try to fix the game. I do not own any of the games listed below and all games are copyrighted by their respected owners (publishers).
+**DISCLAIMER:** These are games that are compatible or partially compatible with the ONScripter Plus engine (work in progress list), it does not mean all games have 100% working compatibility. However, if a game does not work, you can email me at matthewn4444@gmail.com to try to fix the game. I do not own any of the games listed below, and all games are copyrighted by their respected owners (publishers).
 
-**I do not encourage the use of this application to play downloaded non-free games, it is up to the user themselves to obtain the game.**
+**Users are responsible for where they obtain games played with this app.**
 
-The links for these games are sent to vndb.org which is a visual novel database. All adult games have hidden adult images from the user upon visiting the website. I do not own that website.
+The links for these games are sent to vndb.org which is a visual novel database. All adult or explicit games have hidden adult images from the user upon visiting the website. Please note that I do not own this website.
 
 # All Ages
-
+**Please note that some games may still contain scenes that may be considered as explicit, such as graphical violence.**
 ## Playable
-
-|Name|Free|Link|
-|---|:---:|:---:|
-ナルキッソス, ナルキ, 水仙<br>Narcissu|Yes|http://vndb.org/v10
+The following format will be used:<br>
+|Japanese title and aliases|English title and aliases, sometimes with the romanized title|Free|Link|<br><br>
+ナルキッソス, ナルキ, 水仙|Narcissu|Yes|http://vndb.org/v10
 Summer Girl ―夏の少女とボク―<br>Summer Girl -Natsu no Shoujo to Boku-|Yes|http://vndb.org/v15052
-BluePrints～ミライへのミチしるべ～|Yes|[Homepage](http://www.infinity-s.jp/products/novel/blueprints/)
-うみねこのなく頃に<br>Umineko no Naku Koro ni|Yes (only ep 1)|http://vndb.org/v24
-40日40夜の雨<br>40 Days and 40 Nights of Rain|Yes|http://vndb.org/v39
-NOeSIS～嘘を吐いた記憶の物語～<br>NOeSIS ~Uso wo Tsuita Kioku no Monogatari~|Yes|http://vndb.org/v11029
-私のリアルは充実しすぎている<br>Watashi no Real wa Juujitsu Shisugiteiru|Yes|http://vndb.org/v13321
-常世の星空<br>Tokoyo no Hoshizora|Yes|http://vndb.org/v52
-夏の日のレザナンス<br>Natsu no Hi no Resonance|Yes|http://vndb.org/v8
-夜蝶綺譚<br>Ballad of an Evening Butterfly|Yes|http://vndb.org/v91
-悪の教科書 Textbook Of Evil<br>Aku no Kyoukasho - Textbook of Evil|Yes|http://vndb.org/v3109
-男土下座地獄<br>Otoko Dogeza Jigoku|Yes|http://vndb.org/v53
-ある冬の物語<br>Aru Fuyu no Monogatari|No|http://vndb.org/v288
-彼岸花の咲く夜に 第一夜<br>Higanbana no Saku Yoru ni - Dai Ichi Ya|No|http://vndb.org/v7576
-ひぐらしのなく頃に<br>Higurashi no Naku Koro ni|No|http://vndb.org/v67
-ひぐらしのなく頃に解<br>Higurashi no Naku Koro ni Kai|No|http://vndb.org/v68
-浄火の紋章<br>Jouka no Monshou|No|http://vndb.org/v1390
-Queen of Darkness 暗黑女王外传 the Second Reproduction|No|http://vndb.org/v3319
+BluePrints～ミライへのミチしるべ～|Blue Prints ~Mirai e no Michi Shirube~|Yes|[Homepage](http://www.infinity-s.jp/products/novel/blueprints/)
+うみねこのなく頃に|Umineko no Naku Koro ni, Umineko When They Cry|Yes (free trial; only ep 1)|http://vndb.org/v24
+40日40夜の雨|40 Days and 40 Nights of Rain|Yes|http://vndb.org/v39
+NOeSIS～嘘を吐いた記憶の物語～|NOeSIS ~Uso wo Tsuita Kioku no Monogatari~|Yes|http://vndb.org/v11029
+私のリアルは充実しすぎている|Watashi no Real wa Juujitsu Shisugiteiru|Yes|http://vndb.org/v13321
+常世の星空|Red Shift, Tokoyo no Hoshizora|Yes|http://vndb.org/v52
+夏の日のレザナンス|A Midsummer Day's Resonance, Natsu no Hi no Resonance|Yes|http://vndb.org/v8
+夜蝶綺譚|Ballad of an Evening Butterfly|Yes|http://vndb.org/v91
+悪の教科書 Textbook Of Evil|Aku no Kyoukasho - Textbook of Evil|Yes|http://vndb.org/v3109
+男土下座地獄|OMGWTFOTL, Otoko Dogeza Jigoku|Yes|http://vndb.org/v53
+ある冬の物語|A Winter's Tale, Aru Fuyu no Monogatari|No|http://vndb.org/v288
+彼岸花の咲く夜に 第一夜|Higanbana no Saku Yoru ni - The First Night|Yes (free trial; only the first 3 chapters)|http://vndb.org/v7576
+ひぐらしのなく頃に|Higurashi no Naku Koro ni, Higurashi When They Cry|No|http://vndb.org/v67
+ひぐらしのなく頃に解|Higurashi no Naku Koro ni Kai, Higurashi When They Cry Kai|No|http://vndb.org/v68
+浄火の紋章|Jouka no Monshou|No|http://vndb.org/v1390
+Queen of Darkness 暗黑女王外传 the Second Reproduction|The Second Reproduction|No|http://vndb.org/v3319
 
 ## Convert Games
 
@@ -35,15 +34,15 @@ These games require you to convert the game for ONScripter, sometimes you can fi
 
 These games are **not free**.
 
-|Name|Convert|Link|
-|---|:---:|:---:|:---:|
+Format:<br>
+|Japanese title and aliases|English title and aliases, sometimes with the romanized title|Link|<br><br>
 ナルキッソス３ｒｄ　～Die Dritte Welt～<br>Narcissu 3rd -Die Dritte Welt-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-81.html)|http://vndb.org/v1542
 
 
 ## Not really playable
 
-|Name|Free|Comment|Link|
-|---|:---:|---|:---:|
+Format:<br>
+|Japanese title and aliases|English title and aliases, sometimes with the romanized title|Free|Comment|Link|<br><br>
 Narcissu Side 2nd|Yes|_ONScripter-en_ not supported yet<br>Japanese is playable|http://vndb.org/v70
 
 # Adult (18+) Games
@@ -74,8 +73,8 @@ These games require you to convert the game for ONScripter, sometimes you can fi
 
 These games are **not free**.
 
-|Name|Convert|Link|
-|---|:---:|:---:|:---:|
+Format:<br>
+|Japanese title and aliases|English title and aliases, sometimes with the romanized title|Convert|Link|<br><br>
 美少女万華鏡 ―呪われし伝説の少女―<br>Bishoujo Mangekyou -Norowareshi Densetsu no Shoujo-|[Link](http://harupspgame.blog64.fc2.com/blog-entry-200.html)|http://vndb.org/v8038
 暁の護衛 ～罪深き終末論～<br>Akatsuki no Goe<br>새벽의 호위|---|http://vndb.org/v3271
 木洩れ陽のノスタルジーカ<br>Komorebi no Nostalgica|[Link](http://harupspgame.blog64.fc2.com/blog-entry-213.html)|http://vndb.org/v10958
@@ -123,15 +122,12 @@ WGA, ウィザードガールアンビシャス<br>Wizard Girl Ambitious|[Link](
 (At 48....)
 
 ## Not really playable
-|Name|Free|Comment|Link|
-|---|:---:|---|:---:|
+Format:<br>
+|Japanese title and aliases|English title and aliases, sometimes with the romanized title|Free|Comment|Link|<br><br>
 沙耶の唄<br>Saya no Uta|No|_Ponscripter_ not supported yet|http://vndb.org/v97
 
 
-
 ## Japanese|日本語|일본어
-
-
 
 ## Korean|韓国語|한국어
 
