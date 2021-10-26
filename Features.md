@@ -17,7 +17,9 @@ In settings or in-game settings, you are able to hide controls and swipe gesture
 
    ![Hide controls](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/settings-swipe.png)
 
-### Support for English (proportional font)
-The original ONScripter app did not support English proportional font, but now you can use any ".ttf" font
+### Support for English and other languages (proportional font)
+The original ONScripter app did not support English proportional font, but now you can use any ".ttf" font.
+
+Many other languages such as Russian or Spanish can be displayed if the script is detected as a UTF-7 or UTF-8 script.
 
 ![English font](https://raw.github.com/wiki/matthewn4444/onscripter-plus-android/images/english-proportional-font.png)
