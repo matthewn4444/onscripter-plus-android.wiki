@@ -16,5 +16,5 @@ You can try this app by playing a free ONScripter game, Narcissu, at the followi
 ## Available translations
 For now, the app is available in English, French, Traditional and Simplified Mandarin Chinese - please note that other languages will soon be implemented (Russian and Italian).
 ## How to contribute
-If you want this app to be translated to your language, email me if you would like to help translate.
+If you want this app to be translated to your language, email me if you would like to help translate.<br>
 My email is at gmail.com, I have the same name as my github account.
